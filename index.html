@@ -1,0 +1,2649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ancestral Voices Africa | Preserving Endangered Languages & Traditions</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Lato:wght@300;400;700;900&family=Abril+Fatface&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* RESET & BASE STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            background-color: #2C1810;  /* Deep Earth Brown */
+            color: #F5EFE0;  /* Ivory */
+            font-family: 'Lato', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* CUSTOM CURSOR */
+        .cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #D4A853;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: all 0.1s ease;
+            transform: translate(-50%, -50%);
+            mix-blend-mode: difference;
+        }
+
+        .cursor-follower {
+            width: 40px;
+            height: 40px;
+            background: rgba(212, 168, 83, 0.1);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: all 0.3s ease;
+            transform: translate(-50%, -50%);
+        }
+
+        /* LOADING ANIMATION */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #2C1810;
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease, visibility 1s ease;
+        }
+
+        .loader-content {
+            text-align: center;
+        }
+
+        .loader-text {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: #D4A853;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        .loader-bar {
+            width: 300px;
+            height: 2px;
+            background: rgba(212, 168, 83, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .loader-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, #D4A853, transparent);
+            animation: load 2s infinite;
+        }
+
+        @keyframes load {
+            100% { left: 100%; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* NAVIGATION */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 50px;
+            z-index: 1000;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            mix-blend-mode: exclusion;
+        }
+
+        .navbar.scrolled {
+            background: rgba(44, 24, 16, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #F5EFE0;
+            text-decoration: none;
+            position: relative;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: #D4A853;
+            font-weight: 900;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #D4A853, #C96B4A);
+            transition: width 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .logo:hover::after {
+            width: 100%;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            color: #F5EFE0;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            position: relative;
+            padding: 5px 0;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, #D4A853, transparent);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .nav-links a:hover {
+            color: #D4A853;
+        }
+
+        .nav-links a:hover::before {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .donate-btn {
+            background: linear-gradient(135deg, #D4A853, #C96B4A);
+            color: #2C1810 !important;
+            padding: 12px 30px !important;
+            border-radius: 50px;
+            font-weight: 700 !important;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+            box-shadow: 0 5px 15px rgba(212, 168, 83, 0.3);
+        }
+
+        .donate-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(212, 168, 83, 0.5);
+            color: #2C1810 !important;
+        }
+
+        .donate-btn::before {
+            display: none;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #F5EFE0;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+            filter: brightness(0.4);
+            transform: scale(1.1);
+            animation: kenBurns 20s infinite alternate;
+        }
+
+        @keyframes kenBurns {
+            0% { transform: scale(1.1) translateX(0); }
+            100% { transform: scale(1.2) translateX(-2%); }
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 0%, #2C1810 100%);
+            z-index: -1;
+            opacity: 0.7;
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            padding: 0 20px;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.5rem, 8vw, 6rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeUp 1s forwards 0.5s;
+        }
+
+        .hero-title span {
+            color: #D4A853;
+            display: inline-block;
+            position: relative;
+        }
+
+        .hero-title span::after {
+            content: '';
+            position: absolute;
+            bottom: 10px;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(90deg, #D4A853, transparent);
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        .hero-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            font-weight: 300;
+            font-style: italic;
+            margin-bottom: 40px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s forwards 0.8s;
+            color: #B8A99A;
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s forwards 1.1s;
+        }
+
+        .btn {
+            padding: 18px 45px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #D4A853, #C96B4A);
+            color: #2C1810;
+            box-shadow: 0 10px 20px rgba(212, 168, 83, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-primary:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 30px rgba(212, 168, 83, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #F5EFE0;
+            border: 2px solid #D4A853;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-secondary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 168, 83, 0.2), transparent);
+            transition: left 0.4s;
+            z-index: -1;
+        }
+
+        .btn-secondary:hover::before {
+            left: 100%;
+        }
+
+        .btn-secondary:hover {
+            border-color: #C96B4A;
+            color: #D4A853;
+            transform: translateY(-3px);
+        }
+
+        /* SOUND WAVE ANIMATION */
+        .sound-wave {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .wave-bar {
+            width: 5px;
+            height: 20px;
+            background: #D4A853;
+            animation: wave 1.5s infinite ease-in-out;
+        }
+
+        .wave-bar:nth-child(2) { animation-delay: 0.2s; }
+        .wave-bar:nth-child(3) { animation-delay: 0.4s; }
+        .wave-bar:nth-child(4) { animation-delay: 0.6s; }
+        .wave-bar:nth-child(5) { animation-delay: 0.8s; }
+
+        @keyframes wave {
+            0%, 100% { height: 20px; }
+            50% { height: 40px; }
+        }
+
+        /* SECTION STYLES */
+        section {
+            padding: 100px 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, #D4A853, #C96B4A);
+            transition: width 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .section-title:hover::after {
+            width: 100%;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* CRISIS SECTION */
+        .crisis-section {
+            background: linear-gradient(135deg, #1A2B3C, #2C1810);
+        }
+
+        .crisis-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .crisis-video {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.5);
+            transform: perspective(1000px) rotateY(-5deg);
+            transition: transform 0.5s ease;
+        }
+
+        .crisis-video:hover {
+            transform: perspective(1000px) rotateY(0);
+        }
+
+        .crisis-video video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .stats-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .stat-item {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .stat-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .stat-number {
+            font-family: 'Cinzel', serif;
+            font-size: 4rem;
+            font-weight: 900;
+            color: #D4A853;
+            line-height: 1;
+            margin-bottom: 5px;
+            display: inline-block;
+            position: relative;
+        }
+
+        .stat-number::after {
+            content: '+';
+            font-size: 2rem;
+            color: #C96B4A;
+            margin-left: 5px;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: #B8A99A;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .stat-progress {
+            width: 100%;
+            height: 2px;
+            background: rgba(212, 168, 83, 0.2);
+            margin-top: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-progress-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background: linear-gradient(90deg, #D4A853, #C96B4A);
+            width: 0;
+            transition: width 1.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        /* MISSION SECTION */
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .mission-card {
+            background: rgba(255,255,255,0.02);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 168, 83, 0.1);
+            border-radius: 20px;
+            padding: 40px 30px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .mission-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .mission-card:nth-child(2) { transition-delay: 0.2s; }
+        .mission-card:nth-child(3) { transition-delay: 0.4s; }
+
+        .mission-card:hover {
+            transform: translateY(-20px) scale(1.02);
+            border-color: #D4A853;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.5);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            color: #D4A853;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .card-icon i {
+            animation: float 3s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .card-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #F5EFE0;
+        }
+
+        .card-text {
+            color: #B8A99A;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .card-audio {
+            width: 100%;
+            height: 40px;
+            background: rgba(212, 168, 83, 0.1);
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .card-audio:hover {
+            background: rgba(212, 168, 83, 0.2);
+        }
+
+        .audio-wave {
+            display: flex;
+            gap: 3px;
+            align-items: center;
+            flex: 1;
+        }
+
+        .audio-wave span {
+            width: 3px;
+            height: 15px;
+            background: #D4A853;
+            animation: audioWave 1s infinite ease-in-out;
+        }
+
+        .audio-wave span:nth-child(2) { animation-delay: 0.2s; height: 20px; }
+        .audio-wave span:nth-child(3) { animation-delay: 0.4s; height: 25px; }
+        .audio-wave span:nth-child(4) { animation-delay: 0.6s; height: 20px; }
+        .audio-wave span:nth-child(5) { animation-delay: 0.8s; height: 15px; }
+
+        @keyframes audioWave {
+            0%, 100% { height: 15px; }
+            50% { height: 25px; }
+        }
+
+        .audio-text {
+            font-size: 0.9rem;
+            color: #F5EFE0;
+            margin-left: 10px;
+        }
+
+        .progress-indicator {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #D4A853;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: rgba(212, 168, 83, 0.2);
+            border-radius: 2px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #D4A853, #C96B4A);
+            border-radius: 2px;
+            width: 0;
+            transition: width 1s ease;
+        }
+
+        /* VOICES SECTION */
+        .voices-section {
+            background: linear-gradient(135deg, #2C1810, #1A2B3C);
+        }
+
+        .voices-carousel {
+            margin-top: 60px;
+            position: relative;
+            overflow: hidden;
+            padding: 20px 0;
+        }
+
+        .carousel-container {
+            display: flex;
+            gap: 30px;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            padding: 20px 0;
+        }
+
+        .carousel-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .voice-card {
+            min-width: 350px;
+            background: rgba(255,255,255,0.02);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 168, 83, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            opacity: 0.7;
+            transform: scale(0.95);
+        }
+
+        .voice-card:hover {
+            opacity: 1;
+            transform: scale(1) translateY(-10px);
+            border-color: #D4A853;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .voice-media {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .voice-thumbnail {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            position: relative;
+            border: 3px solid #D4A853;
+        }
+
+        .voice-thumbnail video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .voice-thumbnail::after {
+            content: '▶';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #F5EFE0;
+            font-size: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .voice-card:hover .voice-thumbnail::after {
+            opacity: 1;
+        }
+
+        .voice-info h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+        }
+
+        .voice-info p {
+            color: #B8A99A;
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        .voice-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            margin: 20px 0;
+            padding: 20px 0;
+            border-top: 1px solid rgba(212, 168, 83, 0.2);
+            border-bottom: 1px solid rgba(212, 168, 83, 0.2);
+        }
+
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background: rgba(212, 168, 83, 0.2);
+            border: 1px solid #D4A853;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .carousel-arrow:hover {
+            background: #D4A853;
+            color: #2C1810;
+        }
+
+        .carousel-arrow.left {
+            left: 0;
+        }
+
+        .carousel-arrow.right {
+            right: 0;
+        }
+
+        /* IMPACT METER */
+        .impact-section {
+            background: #1A2B3C;
+            text-align: center;
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin: 60px 0;
+        }
+
+        .impact-item {
+            padding: 30px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 168, 83, 0.1);
+        }
+
+        .impact-icon {
+            font-size: 3rem;
+            color: #D4A853;
+            margin-bottom: 20px;
+        }
+
+        .impact-number {
+            font-family: 'Cinzel', serif;
+            font-size: 4rem;
+            font-weight: 900;
+            color: #F5EFE0;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .impact-label {
+            color: #B8A99A;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+        }
+
+        .live-ticker {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(212, 168, 83, 0.05);
+            border-radius: 50px;
+            padding: 20px 30px;
+            border: 1px solid rgba(212, 168, 83, 0.2);
+            overflow: hidden;
+            height: 80px;
+            position: relative;
+        }
+
+        .ticker-container {
+            position: relative;
+            height: 100%;
+        }
+
+        .ticker-item {
+            position: absolute;
+            width: 100%;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #D4A853;
+        }
+
+        .ticker-item.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .ticker-item i {
+            color: #3D6E4A;
+        }
+
+        /* FUNDING TIERS */
+        .tiers-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .tier-card {
+            background: rgba(255,255,255,0.02);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 168, 83, 0.1);
+            border-radius: 30px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tier-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #D4A853, #C96B4A);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.6s ease;
+        }
+
+        .tier-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .tier-card:hover {
+            transform: translateY(-20px);
+            border-color: #D4A853;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        }
+
+        .tier-name {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: #D4A853;
+            margin-bottom: 10px;
+        }
+
+        .tier-price {
+            font-size: 1.2rem;
+            color: #B8A99A;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(212, 168, 83, 0.2);
+        }
+
+        .tier-features {
+            list-style: none;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .tier-features li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #B8A99A;
+        }
+
+        .tier-features li i {
+            color: #3D6E4A;
+            font-size: 1.2rem;
+        }
+
+        .tier-btn {
+            background: transparent;
+            border: 2px solid #D4A853;
+            color: #F5EFE0;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            width: 100%;
+            font-size: 1rem;
+        }
+
+        .tier-btn:hover {
+            background: linear-gradient(135deg, #D4A853, #C96B4A);
+            color: #2C1810;
+            border-color: transparent;
+            transform: scale(1.05);
+        }
+
+        /* PARTNERS SECTION */
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin: 60px 0;
+            align-items: center;
+        }
+
+        .partner-logo {
+            filter: grayscale(1) brightness(1.5);
+            transition: all 0.4s ease;
+            text-align: center;
+            font-size: 1.5rem;
+            color: #B8A99A;
+            padding: 20px;
+            border: 1px solid transparent;
+        }
+
+        .partner-logo:hover {
+            filter: grayscale(0);
+            color: #D4A853;
+            border-color: rgba(212, 168, 83, 0.3);
+            border-radius: 10px;
+            transform: scale(1.1);
+        }
+
+        .corporate-cta {
+            margin-top: 60px;
+            padding: 40px;
+            background: linear-gradient(135deg, rgba(212,168,83,0.1), rgba(201,107,74,0.1));
+            border-radius: 30px;
+            border: 1px solid rgba(212,168,83,0.2);
+        }
+		/* Add this to your existing CSS */
+.network-selector {
+    text-align: center;
+    margin: 40px 0 30px;
+    padding: 20px;
+    background: rgba(212, 168, 83, 0.05);
+    border-radius: 60px;
+    border: 1px solid rgba(212, 168, 83, 0.2);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.network-label {
+    font-size: 1.1rem;
+    color: #B8A99A;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.network-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.network-btn {
+    padding: 15px 35px;
+    border: 2px solid rgba(212, 168, 83, 0.3);
+    background: transparent;
+    color: #F5EFE0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.network-btn i {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    color: #3D6E4A;
+}
+
+.network-btn.active {
+    background: linear-gradient(135deg, rgba(212,168,83,0.2), rgba(201,107,74,0.2));
+    border-color: #D4A853;
+}
+
+.network-btn.active i {
+    opacity: 1;
+}
+
+.network-btn:hover:not(.active) {
+    border-color: #C96B4A;
+    transform: translateY(-2px);
+}
+
+/* Payment Modal Styles */
+.payment-modal {
+    display: none;
+    position: fixed;
+    z-index: 10000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.8);
+    backdrop-filter: blur(5px);
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #2C1810, #1A2B3C);
+    margin: 5% auto;
+    padding: 30px;
+    border: 1px solid #D4A853;
+    border-radius: 30px;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    animation: slideUp 0.4s ease;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+}
+
+@keyframes slideUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.close-modal {
+    position: absolute;
+    right: 25px;
+    top: 15px;
+    color: #B8A99A;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close-modal:hover {
+    color: #D4A853;
+}
+
+.modal-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.modal-icon {
+    font-size: 4rem;
+    color: #D4A853;
+    margin-bottom: 15px;
+    animation: pulse 2s infinite;
+}
+
+.modal-header h2 {
+    font-family: 'Cinzel', serif;
+    color: #F5EFE0;
+    font-size: 1.8rem;
+}
+
+.modal-body {
+    margin: 20px 0;
+}
+
+.donation-summary {
+    background: rgba(212, 168, 83, 0.1);
+    padding: 20px;
+    border-radius: 20px;
+    text-align: center;
+    margin-bottom: 30px;
+    border: 1px solid rgba(212, 168, 83, 0.2);
+}
+
+.donation-summary p {
+    color: #B8A99A;
+    margin-bottom: 5px;
+}
+
+.donation-summary h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 2.5rem;
+    color: #D4A853;
+    margin: 10px 0;
+}
+
+.network-indicator {
+    color: #3D6E4A !important;
+    font-size: 1.1rem;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: #F5EFE0;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.phone-input-container {
+    display: flex;
+    align-items: center;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(212, 168, 83, 0.3);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.country-code {
+    padding: 15px 10px 15px 20px;
+    background: rgba(212, 168, 83, 0.1);
+    color: #D4A853;
+    font-weight: 600;
+    border-right: 1px solid rgba(212, 168, 83, 0.3);
+}
+
+.phone-input, .text-input {
+    flex: 1;
+    padding: 15px;
+    background: transparent;
+    border: none;
+    color: #F5EFE0;
+    font-size: 1rem;
+}
+
+.phone-input:focus, .text-input:focus {
+    outline: none;
+    background: rgba(212, 168, 83, 0.05);
+}
+
+.input-hint {
+    display: block;
+    color: #B8A99A;
+    font-size: 0.8rem;
+    margin-top: 5px;
+    margin-left: 5px;
+}
+
+.payment-disclaimer {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    background: rgba(201, 107, 74, 0.1);
+    padding: 15px;
+    border-radius: 15px;
+    margin: 25px 0;
+    border-left: 4px solid #C96B4A;
+}
+
+.payment-disclaimer i {
+    color: #C96B4A;
+    font-size: 1.5rem;
+}
+
+.payment-disclaimer p {
+    color: #B8A99A;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.process-payment-btn {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, #3D6E4A, #2C5234);
+    color: #F5EFE0;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.process-payment-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(61, 110, 74, 0.4);
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(212, 168, 83, 0.2);
+    color: #B8A99A;
+    font-size: 0.9rem;
+}
+
+.payment-logo {
+    height: 30px;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+.payment-logo:hover {
+    opacity: 1;
+}
+
+/* Custom Amount Section */
+.custom-amount-container {
+    margin-top: 60px;
+    padding: 40px;
+    background: rgba(255,255,255,0.02);
+    border-radius: 30px;
+    border: 1px solid rgba(212,168,83,0.1);
+    text-align: center;
+}
+
+.custom-amount-form {
+    display: flex;
+    gap: 20px;
+    max-width: 600px;
+    margin: 20px auto;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.custom-amount-input {
+    flex: 1;
+    min-width: 250px;
+    padding: 18px 25px;
+    background: rgba(255,255,255,0.05);
+    border: 2px solid rgba(212,168,83,0.3);
+    border-radius: 50px;
+    color: #F5EFE0;
+    font-size: 1rem;
+}
+
+.custom-amount-input:focus {
+    outline: none;
+    border-color: #D4A853;
+}
+
+.custom-donate-btn {
+    padding: 18px 40px;
+    background: linear-gradient(135deg, #D4A853, #C96B4A);
+    color: #2C1810;
+    border: none;
+    border-radius: 50px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.custom-donate-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(212,168,83,0.3);
+}
+
+.currency-note {
+    color: #B8A99A;
+    font-size: 0.9rem;
+    margin-top: 15px;
+    font-style: italic;
+}
+
+/* Status Modal */
+.status-content {
+    text-align: center;
+    max-width: 400px;
+}
+
+.status-icon {
+    font-size: 4rem;
+    color: #D4A853;
+    margin-bottom: 15px;
+}
+
+.status-progress {
+    width: 100%;
+    height: 4px;
+    background: rgba(212,168,83,0.2);
+    border-radius: 2px;
+    margin: 30px 0;
+    overflow: hidden;
+    position: relative;
+}
+
+.status-progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #D4A853, #C96B4A);
+    transition: width 0.3s ease;
+}
+
+.close-status-btn {
+    padding: 12px 30px;
+    background: transparent;
+    border: 2px solid #D4A853;
+    color: #F5EFE0;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.close-status-btn:hover {
+    background: #D4A853;
+    color: #2C1810;
+}
+
+        /* NEWSLETTER SECTION */
+        .newsletter {
+            background: linear-gradient(135deg, #2C1810, #1A2B3C);
+            text-align: center;
+        }
+
+        .newsletter-form {
+            max-width: 600px;
+            margin: 40px auto 0;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            min-width: 300px;
+            padding: 18px 25px;
+            border: 2px solid rgba(212, 168, 83, 0.3);
+            background: transparent;
+            border-radius: 50px;
+            color: #F5EFE0;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            border-color: #D4A853;
+            box-shadow: 0 0 20px rgba(212, 168, 83, 0.3);
+        }
+
+        .newsletter-input::placeholder {
+            color: #B8A99A;
+        }
+
+        .newsletter-btn {
+            padding: 18px 40px;
+            border: none;
+            background: linear-gradient(135deg, #D4A853, #C96B4A);
+            color: #2C1810;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .newsletter-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 168, 83, 0.4);
+        }
+
+        .promise-text {
+            margin-top: 20px;
+            color: #B8A99A;
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 50px;
+            background: #1A2B3C;
+            border-top: 1px solid rgba(212, 168, 83, 0.1);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border: 1px solid rgba(212, 168, 83, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #F5EFE0;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .social-link:hover {
+            background: #D4A853;
+            color: #2C1810;
+            transform: rotate(360deg) scale(1.1);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #B8A99A;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #D4A853;
+        }
+
+        .copyright {
+            width: 100%;
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(212, 168, 83, 0.1);
+            color: #B8A99A;
+            font-size: 0.9rem;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 1200px) {
+            .mission-grid,
+            .tiers-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .partners-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .crisis-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .impact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 60px 20px;
+            }
+            
+            .mission-grid,
+            .tiers-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* PARALLAX ELEMENTS */
+        .parallax-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 120%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.05"><path d="M20,20 Q40,10 60,20 T100,20" stroke="%23D4A853" fill="none" stroke-width="0.5"/><path d="M10,50 Q30,40 50,50 T90,50" stroke="%23D4A853" fill="none" stroke-width="0.5"/><path d="M30,80 Q50,70 70,80 T110,80" stroke="%23D4A853" fill="none" stroke-width="0.5"/></svg>');
+            background-repeat: repeat;
+            pointer-events: none;
+            z-index: 0;
+            transform: translateY(0);
+            transition: transform 0.1s ease-out;
+        }
+
+        /* ADINKRA SYMBOLS ANIMATION */
+        .adinkra-float {
+            position: absolute;
+            font-size: 2rem;
+            color: rgba(212, 168, 83, 0.1);
+            pointer-events: none;
+            z-index: 0;
+            animation: floatAround 20s infinite linear;
+        }
+
+        @keyframes floatAround {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(100px, -50px) rotate(120deg); }
+            66% { transform: translate(-50px, 100px) rotate(240deg); }
+            100% { transform: translate(0, 0) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- CUSTOM CURSOR -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- LOADER -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-text">ANCESTRAL VOICES</div>
+            <div class="loader-bar"></div>
+        </div>
+    </div>
+
+    <!-- FLOATING ADINKRA SYMBOLS -->
+    <div class="adinkra-float" style="top: 10%; left: 5%;">⏣</div>
+    <div class="adinkra-float" style="top: 70%; right: 3%; animation-delay: -5s;">⏥</div>
+    <div class="adinkra-float" style="bottom: 20%; left: 10%; animation-delay: -10s;">⏢</div>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">THE <span> LIVING</span> ROOT</a>
+            <div class="nav-links">
+                <a href="#crisis">THE CRISIS</a>
+                <a href="#mission">OUR WORK</a>
+                <a href="#voices">THE VOICES</a>
+                <a href="#impact">IMPACT</a>
+                <a href="#funding" class="donate-btn">BECOME A GUARDIAN</a>
+            </div>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <!-- Video Background -->
+        <video class="hero-video" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop">
+            <source src="https://player.vimeo.com/external/370331467.sd.mp4?s=7a3b9d3d9b8e8a3b9d3d9b8e8a3b9d3d&profile_id=139" type="video/mp4">
+            <!-- Fallback image if video fails -->
+        </video>
+        <div class="hero-overlay"></div>
+        
+        <div class="hero-content">
+            <h1 class="hero-title">
+                WHEN A <span>LANGUAGE</span> DIES,<br>A UNIVERSE GOES SILENT.
+            </h1>
+            <p class="hero-subtitle">
+                Every 40 days, an African language disappears forever.<br>
+                Taking with it centuries of poetry, proverbs, songs, and identity.
+            </p>
+            <div class="hero-buttons">
+                <a href="#mission" class="btn btn-primary">HEAR OUR STORY</a>
+                <a href="#funding" class="btn btn-secondary">BECOME A GUARDIAN</a>
+            </div>
+        </div>
+
+        <!-- Sound Wave Indicator -->
+        <div class="sound-wave" id="soundWave">
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+        </div>
+    </section>
+
+    <!-- CRISIS SECTION -->
+    <section id="crisis" class="crisis-section">
+        <div class="container">
+            <h2 class="section-title">THE SILENT CRISIS</h2>
+            
+            <div class="crisis-grid">
+                <div class="crisis-video">
+                    <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop">
+                        <source src="https://player.vimeo.com/external/458647234.sd.mp4?s=7a3b9d3d9b8e8a3b9d3d9b8e8a3b9d3d&profile_id=139" type="video/mp4">
+                    </video>
+                </div>
+                
+                <div class="stats-container">
+                    <div class="stat-item" id="stat1">
+                        <span class="stat-number" data-target="308">0</span>
+                        <div class="stat-label">Critically Endangered Languages in Africa</div>
+                        <div class="stat-progress">
+                            <div class="stat-progress-bar" style="width: 78%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-item" id="stat2">
+                        <span class="stat-number" data-target="75">0</span>
+                        <div class="stat-label">% of oral traditions will vanish within 3 generations</div>
+                        <div class="stat-progress">
+                            <div class="stat-progress-bar" style="width: 75%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-item" id="stat3">
+                        <span class="stat-number" data-target="52">0</span>
+                        <div class="stat-label">Distinct musical traditions with no living master</div>
+                        <div class="stat-progress">
+                            <div class="stat-progress-bar" style="width: 68%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-item" id="stat4">
+                        <span class="stat-number" data-target="2000">0</span>
+                        <div class="stat-label">Years of accumulated knowledge at risk</div>
+                        <div class="stat-progress">
+                            <div class="stat-progress-bar" style="width: 92%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MISSION SECTION -->
+    <section id="mission" class="mission-section">
+        <div class="container">
+            <h2 class="section-title">WE DON'T JUST DOCUMENT. WE REVIVE.</h2>
+            
+            <div class="mission-grid">
+                <!-- Card 1: Digital Archive -->
+                <div class="mission-card">
+                    <div class="card-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3 class="card-title">THE DIGITAL ARCHIVE</h3>
+                    <p class="card-text">
+                        We record the last fluent speakers, creating the world's most extensive digital library of endangered African languages.
+                    </p>
+                    <div class="card-audio">
+                        <div class="audio-wave">
+                            <span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                        <span class="audio-text">Click to hear a greeting in Ejagham (Cameroon)</span>
+                    </div>
+                    <div class="progress-indicator">
+                        <span>1,247 hours recorded</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 62%;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 2: Master-Apprentice Program -->
+                <div class="mission-card">
+                    <div class="card-icon">
+                        <i class="fas fa-hands"></i>
+                    </div>
+                    <h3 class="card-title">MASTER-APPRENTICE</h3>
+                    <p class="card-text">
+                        We pair elder knowledge-keepers with young learners for immersive, paid apprenticeships.
+                    </p>
+                    <div class="progress-indicator">
+                        <span>89 active apprentices</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 47%;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 3: Cultural Festivals & Digital Tools -->
+                <div class="mission-card">
+                    <div class="card-icon">
+                        <i class="fas fa-drum"></i>
+                    </div>
+                    <h3 class="card-title">CULTURAL FESTIVALS</h3>
+                    <p class="card-text">
+                        We develop language-learning apps in local dialects and sponsor annual festivals celebrating endangered traditions.
+                    </p>
+                    <div class="progress-indicator">
+                        <span>12 festivals across 8 countries</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 83%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VOICES SECTION -->
+    <section id="voices" class="voices-section">
+        <div class="container">
+            <h2 class="section-title">THE GUARDIANS OF MEMORY</h2>
+            
+            <div class="voices-carousel">
+                <div class="carousel-arrow left" onclick="scrollCarousel(-1)">
+                    <i class="fas fa-chevron-left"></i>
+                </div>
+                <div class="carousel-arrow right" onclick="scrollCarousel(1)">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                
+                <div class="carousel-container" id="voiceCarousel">
+                    <!-- Voice Card 1 -->
+                    <div class="voice-card">
+                        <div class="voice-media">
+                            <div class="voice-thumbnail">
+                                <video loop muted playsinline poster="https://images.unsplash.com/photo-1532634993-15f421e42ec0?auto=format&fit=crop">
+                                    <source src="https://player.vimeo.com/external/370331467.sd.mp4?s=7a3b9d3d9b8e8a3b9d3d9b8e8a3b9d3d&profile_id=139" type="video/mp4">
+                                </video>
+                            </div>
+                            <div class="voice-info">
+                                <h3>AMA BADU</h3>
+                                <p>94 • Last fluent speaker of Efutu (Ghana)</p>
+                            </div>
+                        </div>
+                        <div class="voice-quote">
+                            "When I go, my ancestors' voices go with me. Unless someone listens."
+                        </div>
+                        <div class="card-audio">
+                            <i class="fas fa-play"></i>
+                            <span>Hear 15 seconds of Ama's story</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Voice Card 2 -->
+                    <div class="voice-card">
+                        <div class="voice-media">
+                            <div class="voice-thumbnail">
+                                <video loop muted playsinline poster="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop">
+                                    <source src="https://player.vimeo.com/external/370331467.sd.mp4?s=7a3b9d3d9b8e8a3b9d3d9b8e8a3b9d3d&profile_id=139" type="video/mp4">
+                                </video>
+                            </div>
+                            <div class="voice-info">
+                                <h3>MALICK DIOP</h3>
+                                <p>82 • Last master of Hoddu (Senegal)</p>
+                            </div>
+                        </div>
+                        <div class="voice-quote">
+                            "The kora weeps when its songs are forgotten."
+                        </div>
+                        <div class="card-audio">
+                            <i class="fas fa-play"></i>
+                            <span>Hear Malick play</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Voice Card 3 -->
+                    <div class="voice-card">
+                        <div class="voice-media">
+                            <div class="voice-thumbnail">
+                                <video loop muted playsinline poster="https://images.unsplash.com/photo-1534751516642-a1af1ef26a56?auto=format&fit=crop">
+                                    <source src="https://player.vimeo.com/external/370331467.sd.mp4?s=7a3b9d3d9b8e8a3b9d3d9b8e8a3b9d3d&profile_id=139" type="video/mp4">
+                                </video>
+                            </div>
+                            <div class="voice-info">
+                                <h3>NYABO GBAGBO</h3>
+                                <p>78 • Krou language keeper (Liberia)</p>
+                            </div>
+                        </div>
+                        <div class="voice-quote">
+                            "Each word is a seed. Plant them in young hearts."
+                        </div>
+                        <div class="card-audio">
+                            <i class="fas fa-play"></i>
+                            <span>Hear Nyabo's proverbs</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Voice Card 4 -->
+                    <div class="voice-card">
+                        <div class="voice-media">
+                            <div class="voice-thumbnail">
+                                <video loop muted playsinline poster="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop">
+                                    <source src="https://player.vimeo.com/external/370331467.sd.mp4?s=7a3b9d3d9b8e8a3b9d3d9b8e8a3b9d3d&profile_id=139" type="video/mp4">
+                                </video>
+                            </div>
+                            <div class="voice-info">
+                                <h3>BABA NGOM</h3>
+                                <p>91 • Griot, Serer elder (Senegal)</p>
+                            </div>
+                        </div>
+                        <div class="voice-quote">
+                            "A griot without disciples is a tree without roots."
+                        </div>
+                        <div class="card-audio">
+                            <i class="fas fa-play"></i>
+                            <span>Hear Baba's epic poem</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- IMPACT METER SECTION -->
+    <section id="impact" class="impact-section">
+        <div class="container">
+            <h2 class="section-title">YOUR SUPPORT IN ACTION</h2>
+            
+            <div class="impact-grid">
+                <div class="impact-item">
+                    <div class="impact-icon">
+                        <i class="fas fa-microphone-alt"></i>
+                    </div>
+                    <div class="impact-number" data-target="1247">0</div>
+                    <div class="impact-label">Hours Recorded</div>
+                </div>
+                
+                <div class="impact-item">
+                    <div class="impact-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="impact-number" data-target="89">0</div>
+                    <div class="impact-label">Active Apprentices</div>
+                </div>
+                
+                <div class="impact-item">
+                    <div class="impact-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="impact-number" data-target="23">0</div>
+                    <div class="impact-label">Languages with Apps</div>
+                </div>
+            </div>
+            
+            <div class="live-ticker">
+                <div class="ticker-container" id="ticker">
+                    <div class="ticker-item active">
+                        <i class="fas fa-donate"></i>
+                        <span>Kofi from Accra funded 3 hours of recording in Dagara • Just now</span>
+                    </div>
+                    <div class="ticker-item">
+                        <i class="fas fa-donate"></i>
+                        <span>Anonymous donor sponsored an apprentice in Tanzania • 2 mins ago</span>
+                    </div>
+                    <div class="ticker-item">
+                        <i class="fas fa-donate"></i>
+                        <span>The Ford Foundation granted $50,000 for our archive • 15 mins ago</span>
+                    </div>
+                    <div class="ticker-item">
+                        <i class="fas fa-donate"></i>
+                        <span>Sarah from London funded a year of the Master-Apprentice program • 1 hour ago</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FUNDING TIERS SECTION -->
+    <!-- FUNDING TIERS SECTION WITH MOBILE MONEY INTEGRATION -->
+<section id="funding" class="funding-section">
+    <div class="container">
+        <h2 class="section-title">BECOME A VOICE KEEPER</h2>
+        
+        <!-- Mobile Money Network Selection Toggle -->
+        <div class="network-selector">
+            <p class="network-label">Select your mobile money network:</p>
+            <div class="network-buttons">
+                <button class="network-btn active" data-network="mtn">
+                    <i class="fas fa-check-circle"></i> MTN Mobile Money
+                </button>
+                <button class="network-btn" data-network="airtel">
+                    <i class="fas fa-check-circle"></i> Airtel Money
+                </button>
+            </div>
+        </div>
+        
+        <div class="tiers-grid">
+            <!-- Tier 1 -->
+            <div class="tier-card" data-tier="listener" data-amount="25">
+                <h3 class="tier-name">THE LISTENER</h3>
+                <div class="tier-price">$25/month or one-time</div>
+                <ul class="tier-features">
+                    <li><i class="fas fa-check-circle"></i> Funds 1 hour of field recording per month</li>
+                    <li><i class="fas fa-check-circle"></i> Access to "Voice of the Week" audio library</li>
+                    <li><i class="fas fa-check-circle"></i> Your name in our digital honor roll</li>
+                </ul>
+                <button class="tier-btn donate-btn" data-amount="25" data-tier-name="Listener">DONATE NOW</button>
+            </div>
+            
+            <!-- Tier 2 -->
+            <div class="tier-card" data-tier="apprentice" data-amount="100">
+                <h3 class="tier-name">THE APPRENTICE SPONSOR</h3>
+                <div class="tier-price">$100/month or one-time</div>
+                <ul class="tier-features">
+                    <li><i class="fas fa-check-circle"></i> Fully funds one month of master-apprentice training</li>
+                    <li><i class="fas fa-check-circle"></i> Quarterly video updates from your sponsored apprentice</li>
+                    <li><i class="fas fa-check-circle"></i> Exclusive access to live-streamed cultural events</li>
+                    <li><i class="fas fa-check-circle"></i> Name featured on our "Guardians" wall</li>
+                </ul>
+                <button class="tier-btn donate-btn" data-amount="100" data-tier-name="Apprentice Sponsor">DONATE NOW</button>
+            </div>
+            
+            <!-- Tier 3 -->
+            <div class="tier-card" data-tier="guardian" data-amount="500">
+                <h3 class="tier-name">THE LEGACY GUARDIAN</h3>
+                <div class="tier-price">$500+/month or one-time</div>
+                <ul class="tier-features">
+                    <li><i class="fas fa-check-circle"></i> Funds complete documentation of one endangered tradition</li>
+                    <li><i class="fas fa-check-circle"></i> Named founding partner of a specific language archive</li>
+                    <li><i class="fas fa-check-circle"></i> VIP invitation to annual cultural festival</li>
+                    <li><i class="fas fa-check-circle"></i> Your family name engraved on our digital "Ancestors' Wall"</li>
+                </ul>
+                <button class="tier-btn donate-btn" data-amount="500" data-tier-name="Legacy Guardian">DONATE NOW</button>
+            </div>
+        </div>
+        
+        <!-- Custom Amount Option -->
+        <div class="custom-amount-container">
+            <h3 style="font-family: 'Cinzel'; margin-bottom: 20px;">Or choose your own amount</h3>
+            <div class="custom-amount-form">
+                <input type="number" id="customAmount" class="custom-amount-input" placeholder="Enter amount in UGX" min="1000" step="1000">
+                <button class="custom-donate-btn donate-btn" id="customDonateBtn">DONATE CUSTOM AMOUNT</button>
+            </div>
+            <p class="currency-note">* All donations processed in UGX (Uganda Shillings). $1 USD ≈ 3,700 UGX</p>
+        </div>
+        
+        <!-- Mobile Money Payment Modal (Hidden by default) -->
+        <div id="paymentModal" class="payment-modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <div class="modal-header">
+                    <i class="fas fa-mobile-alt modal-icon"></i>
+                    <h2>Complete Your Donation</h2>
+                </div>
+                
+                <div class="modal-body">
+                    <div class="donation-summary">
+                        <p>You're donating:</p>
+                        <h3 id="modalAmount">UGX 0</h3>
+                        <p id="modalTier"></p>
+                        <p id="modalNetwork" class="network-indicator">via <span>MTN Mobile Money</span></p>
+                    </div>
+                    
+                    <form id="mobileMoneyForm">
+                        <div class="form-group">
+                            <label for="phoneNumber">Mobile Money Phone Number</label>
+                            <div class="phone-input-container">
+                                <span class="country-code">+256</span>
+                                <input type="tel" id="phoneNumber" class="phone-input" placeholder="701234567" required pattern="[0-9]{9}" maxlength="9">
+                            </div>
+                            <small class="input-hint">Enter 9-digit number without country code</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="donorName">Your Name (for honor roll)</label>
+                            <input type="text" id="donorName" class="text-input" placeholder="How should we list you?" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="donorEmail">Email Address (for receipt)</label>
+                            <input type="email" id="donorEmail" class="text-input" placeholder="receipt@example.com" required>
+                        </div>
+                        
+                        <div class="payment-disclaimer">
+                            <i class="fas fa-info-circle"></i>
+                            <p>By clicking "Process Donation", you'll receive a USSD push notification on your phone. Enter your PIN to authorize the payment. Funds will be deducted directly from your mobile money account.</p>
+                        </div>
+                        
+                        <button type="submit" class="process-payment-btn" id="processPayment">
+                            <span>PROCESS DONATION</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="modal-footer">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='30' viewBox='0 0 50 30'%3E%3Crect width='50' height='30' fill='%23F5EFE0' rx='5'/%3E%3Ctext x='10' y='20' font-family='Arial' font-size='12' fill='%232C1810'%3EMTN%3C/text%3E%3C/svg%3E" alt="MTN" class="payment-logo">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='30' viewBox='0 0 50 30'%3E%3Crect width='50' height='30' fill='%23F5EFE0' rx='5'/%3E%3Ctext x='8' y='20' font-family='Arial' font-size='12' fill='%232C1810'%3EAIRTEL%3C/text%3E%3C/svg%3E" alt="Airtel" class="payment-logo">
+                    <span>256-bit SSL Secured</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Processing/Status Modal (Hidden by default) -->
+        <div id="statusModal" class="payment-modal" style="display: none;">
+            <div class="modal-content status-content">
+                <div class="modal-header">
+                    <i class="fas fa-spinner fa-pulse status-icon"></i>
+                    <h2 id="statusTitle">Processing Payment</h2>
+                </div>
+                
+                <div class="modal-body" id="statusBody">
+                    <p id="statusMessage">Please check your phone for the USSD push notification...</p>
+                    <div class="status-progress">
+                        <div class="status-progress-bar" id="statusProgressBar"></div>
+                    </div>
+                </div>
+                
+                <div class="modal-footer" id="statusFooter">
+                    <button class="close-status-btn" onclick="closeStatusModal()">Close</button>
+                </div>
+            </div>
+        </div>
+            
+            <!-- Corporate Partnerships -->
+            <div class="corporate-cta">
+                <h3 style="font-family: 'Cinzel'; font-size: 2rem; margin-bottom: 20px;">FOR CORPORATIONS</h3>
+                <p style="font-size: 1.2rem; margin-bottom: 30px; color: #B8A99A;">Your company can adopt a language. Full brand integration with a specific preservation project. Employee engagement programs, naming rights, and featured documentary content.</p>
+                <button class="btn btn-primary" style="background: transparent; border: 2px solid #D4A853; color: #F5EFE0;">EXPLORE CORPORATE PARTNERSHIPS</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARTNERS SECTION -->
+    <section class="partners-section">
+        <div class="container">
+            <h2 class="section-title">PARTNERS IN PRESERVATION</h2>
+            
+            <div class="partners-grid">
+                <div class="partner-logo">UNESCO</div>
+                <div class="partner-logo">AFRICAN UNION</div>
+                <div class="partner-logo">FORD FOUNDATION</div>
+                <div class="partner-logo">MELLON FOUNDATION</div>
+                <div class="partner-logo">BRITISH LIBRARY</div>
+                <div class="partner-logo">GOOGLE ARTS & CULTURE</div>
+                <div class="partner-logo">WELLCOME TRUST</div>
+                <div class="partner-logo">OPEN SOCIETY FOUNDATIONS</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER SECTION -->
+    <section class="newsletter">
+        <div class="container">
+            <h2 class="section-title">LET THE ANCESTORS SPEAK TO YOU</h2>
+            
+            <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+                <input type="email" class="newsletter-input" placeholder="Enter your email" required>
+                <button type="submit" class="newsletter-btn">JOIN</button>
+            </form>
+            <p class="promise-text">Monthly stories from the field. Never more than once a week. No spam. Just voices that need to be heard.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="social-links">
+                <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-soundcloud"></i></a>
+            </div>
+            
+            <div class="footer-links">
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Contact</a>
+                <a href="#">Annual Reports</a>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            © 2024 ANCESTRAL VOICES AFRICA | REGISTERED NON-PROFIT
+        </div>
+    </footer>
+
+    <script>
+        // LOADER
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('loader').style.opacity = '0';
+                document.getElementById('loader').style.visibility = 'hidden';
+            }, 2000);
+        });
+
+        // CUSTOM CURSOR
+        const cursor = document.querySelector('.cursor');
+        const follower = document.querySelector('.cursor-follower');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            follower.style.left = e.clientX + 'px';
+            follower.style.top = e.clientY + 'px';
+        });
+
+        // NAVBAR SCROLL EFFECT
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // STAT COUNTER ANIMATION
+        function animateNumbers() {
+            const stats = document.querySelectorAll('.stat-number, .impact-number');
+            
+            stats.forEach(stat => {
+                const target = parseInt(stat.getAttribute('data-target'));
+                if (!target) return;
+                
+                const current = parseInt(stat.innerText);
+                if (current < target) {
+                    const increment = Math.ceil(target / 50);
+                    const newValue = Math.min(current + increment, target);
+                    stat.innerText = newValue;
+                }
+            });
+        }
+
+        // INTERSECTION OBSERVER FOR ANIMATIONS
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Start number animation if stat items
+                    if (entry.target.classList.contains('stat-item') || 
+                        entry.target.classList.contains('impact-item')) {
+                        setInterval(animateNumbers, 30);
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements
+        document.querySelectorAll('.stat-item, .mission-card, .impact-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // CAROUSEL SCROLL
+        function scrollCarousel(direction) {
+            const carousel = document.getElementById('voiceCarousel');
+            const scrollAmount = 400 * direction;
+            carousel.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+        }
+
+        // LIVE TICKER
+        let tickerIndex = 0;
+        const tickerItems = document.querySelectorAll('.ticker-item');
+        
+        setInterval(() => {
+            tickerItems.forEach(item => item.classList.remove('active'));
+            tickerIndex = (tickerIndex + 1) % tickerItems.length;
+            tickerItems[tickerIndex].classList.add('active');
+        }, 5000);
+
+        // PARALLAX EFFECT
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.parallax-bg');
+            if (parallax) {
+                parallax.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+
+        // VIDEO THUMBNAIL HOVER
+        document.querySelectorAll('.voice-thumbnail video').forEach(video => {
+            video.parentElement.addEventListener('mouseenter', () => {
+                video.play();
+            });
+            video.parentElement.addEventListener('mouseleave', () => {
+                video.pause();
+                video.currentTime = 0;
+            });
+        });
+
+        // AUDIO CARD CLICKS
+        document.querySelectorAll('.card-audio').forEach(audioCard => {
+            audioCard.addEventListener('click', function() {
+                // Simulate audio playback
+                alert('Audio sample would play here - In production, this would load a real audio file from an endangered language archive.');
+            });
+        });
+
+        // DONATION BUTTON CLICKS
+        document.querySelectorAll('.tier-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const tier = this.closest('.tier-card').querySelector('.tier-name').innerText;
+                alert(`Thank you for your interest in becoming ${tier}! This would connect to your payment processor.`);
+            });
+        });
+
+        // MOBILE MENU TOGGLE
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            const navLinks = document.querySelector('.nav-links');
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '80px';
+                navLinks.style.left = '0';
+                navLinks.style.width = '100%';
+                navLinks.style.background = '#2C1810';
+                navLinks.style.padding = '30px';
+                navLinks.style.backdropFilter = 'blur(10px)';
+            }
+        });
+
+        // SMOOTH SCROLL FOR NAVIGATION
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+		// Add this to your existing JavaScript
+
+// Mobile Money Integration
+let selectedNetwork = 'mtn'; // Default to MTN
+let currentDonationAmount = 0;
+let currentDonationTier = '';
+
+// Network selector functionality
+document.querySelectorAll('.network-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+        document.querySelectorAll('.network-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        selectedNetwork = this.dataset.network;
+        
+        // Update modal network indicator
+        const networkSpan = document.querySelector('#modalNetwork span');
+        if (networkSpan) {
+            networkSpan.textContent = selectedNetwork === 'mtn' ? 'MTN Mobile Money' : 'Airtel Money';
+            networkSpan.style.color = selectedNetwork === 'mtn' ? '#FFC107' : '#E62E05';
+        }
+    });
+});
+
+// Open payment modal when any donate button is clicked
+document.querySelectorAll('.donate-btn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        // Get amount from data attribute or custom input
+        if (this.id === 'customDonateBtn') {
+            const customAmount = document.getElementById('customAmount').value;
+            if (!customAmount || customAmount < 1000) {
+                alert('Please enter a valid amount (minimum 1000 UGX)');
+                return;
+            }
+            currentDonationAmount = parseInt(customAmount);
+            currentDonationTier = 'Custom Donation';
+        } else {
+            currentDonationAmount = this.dataset.amount * 3700; // Convert USD to UGX (approximate)
+            currentDonationTier = this.dataset.tierName || 'Donation';
+        }
+        
+        // Update modal with amount
+        document.getElementById('modalAmount').textContent = `UGX ${currentDonationAmount.toLocaleString()}`;
+        document.getElementById('modalTier').textContent = currentDonationTier;
+        
+        // Show the modal
+        document.getElementById('paymentModal').style.display = 'block';
+        document.body.style.overflow = 'hidden'; // Prevent background scrolling
+    });
+});
+
+// Close modal when X is clicked
+document.querySelector('.close-modal').addEventListener('click', function() {
+    document.getElementById('paymentModal').style.display = 'none';
+    document.body.style.overflow = 'auto';
+});
+
+// Close modal when clicking outside
+window.addEventListener('click', function(event) {
+    const modal = document.getElementById('paymentModal');
+    if (event.target === modal) {
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+});
+
+// Handle mobile money form submission
+document.getElementById('mobileMoneyForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const phoneNumber = document.getElementById('phoneNumber').value;
+    const donorName = document.getElementById('donorName').value;
+    const donorEmail = document.getElementById('donorEmail').value;
+    
+    // Validate phone number (9 digits)
+    if (!/^\d{9}$/.test(phoneNumber)) {
+        alert('Please enter a valid 9-digit phone number');
+        return;
+    }
+    
+    // Close payment modal
+    document.getElementById('paymentModal').style.display = 'none';
+    
+    // Show processing modal
+    document.getElementById('statusModal').style.display = 'block';
+    document.getElementById('statusTitle').textContent = 'Processing Payment';
+    document.getElementById('statusMessage').textContent = 'Please check your phone for the USSD push notification...';
+    
+    // Animate progress bar
+    const progressBar = document.getElementById('statusProgressBar');
+    let progress = 0;
+    const interval = setInterval(() => {
+        progress += 5;
+        progressBar.style.width = progress + '%';
+        
+        if (progress >= 100) {
+            clearInterval(interval);
+        }
+    }, 500);
+    
+    try {
+        // Prepare payment data for your backend
+        const paymentData = {
+            network: selectedNetwork,
+            amount: currentDonationAmount,
+            phoneNumber: `256${phoneNumber}`, // Add country code
+            currency: 'UGX',
+            donorName: donorName,
+            donorEmail: donorEmail,
+            tier: currentDonationTier,
+            transactionId: generateTransactionId()
+        };
+        
+        console.log('Initiating payment:', paymentData);
+        
+        // SIMULATED API CALL - Replace with actual API call to your backend
+        // In production, you would call your backend which then uses the appropriate SDK
+        
+        // Simulate API response after 3 seconds
+        setTimeout(() => {
+            // Simulate successful payment
+            document.getElementById('statusTitle').textContent = 'Payment Successful!';
+            document.getElementById('statusMessage').innerHTML = `
+                <i class="fas fa-check-circle" style="color: #3D6E4A; font-size: 3rem; margin-bottom: 15px;"></i>
+                <p>Thank you, ${donorName}! Your donation of UGX ${currentDonationAmount.toLocaleString()} has been received.</p>
+                <p>A receipt has been sent to ${donorEmail}.</p>
+            `;
+            
+            // Update progress bar to full
+            progressBar.style.width = '100%';
+            
+            // Change close button to show success
+            document.querySelector('#statusFooter .close-status-btn').innerHTML = 'CONTINUE';
+            
+            // In production, you would call:
+            // await initiateAirtelPayment(currentDonationAmount, phoneNumber, transactionId);
+            // or for MTN: makeMtnPaymentRequest(paymentData);
+            
+        }, 5000);
+        
+        // ACTUAL IMPLEMENTATION EXAMPLE (commented out - requires backend)
+        /*
+        const response = await fetch('/api/initiate-payment', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(paymentData)
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            document.getElementById('statusTitle').textContent = 'Payment Successful!';
+            document.getElementById('statusMessage').textContent = 'Thank you for your donation!';
+        } else {
+            throw new Error(result.message);
+        }
+        */
+        
+    } catch (error) {
+        console.error('Payment error:', error);
+        document.getElementById('statusTitle').textContent = 'Payment Failed';
+        document.getElementById('statusMessage').innerHTML = `
+            <i class="fas fa-exclamation-circle" style="color: #C96B4A; font-size: 3rem; margin-bottom: 15px;"></i>
+            <p>Sorry, there was an error processing your payment.</p>
+            <p>Please try again or contact support.</p>
+        `;
+    }
+});
+
+// Helper function to generate transaction ID
+function generateTransactionId() {
+    return 'TXN' + Date.now() + Math.random().toString(36).substr(2, 9).toUpperCase();
+}
+
+// Close status modal function
+function closeStatusModal() {
+    document.getElementById('statusModal').style.display = 'none';
+    document.body.style.overflow = 'auto';
+    
+    // Reset form if successful
+    if (document.getElementById('statusTitle').textContent.includes('Successful')) {
+        document.getElementById('phoneNumber').value = '';
+        document.getElementById('donorName').value = '';
+        document.getElementById('donorEmail').value = '';
+    }
+}
+
+// Backend Implementation Example (Node.js with Express)
+// This would go in your server.js file - NOT in the frontend
+
+/*
+const express = require('express');
+const { initiateAirtelPayment } = require('airtel-money-node-sdk');
+const axios = require('axios');
+require('dotenv').config();
+
+const app = express();
+app.use(express.json());
+
+// Airtel Money endpoint
+app.post('/api/initiate-airtel-payment', async (req, res) => {
+    try {
+        const { amount, phoneNumber, transactionId } = req.body;
+        
+        // Using Airtel SDK
+        const paymentStatus = await initiateAirtelPayment(
+            amount.toString(),
+            phoneNumber.replace('256', ''), // Remove country code
+            transactionId
+        );
+        
+        res.json({ success: true, status: paymentStatus });
+    } catch (error) {
+        res.status(500).json({ success: false, message: error.message });
+    }
+});
+
+// MTN Money endpoint
+app.post('/api/initiate-mtn-payment', async (req, res) => {
+    try {
+        const { amount, phoneNumber, transactionId, currency } = req.body;
+        
+        // Generate UUID for the transaction
+        const xReferenceId = uuidv4();
+        
+        // Step 1: Get token (you should cache this)
+        const tokenResponse = await axios.post(
+            'https://sandbox.momodeveloper.mtn.com/collection/token/',
+            null,
+            {
+                headers: {
+                    'X-Reference-Id': process.env.MTN_REFERENCE_ID,
+                    'Ocp-Apim-Subscription-Key': process.env.MTN_SUBSCRIPTION_KEY,
+                    'Authorization': `Basic ${Buffer.from(`${process.env.MTN_REFERENCE_ID}:${process.env.MTN_API_KEY}`).toString('base64')}`
+                }
+            }
+        );
+        
+        const bearerToken = tokenResponse.data.access_token;
+        
+        // Step 2: Request to pay
+        const paymentResponse = await axios.post(
+            'https://sandbox.momodeveloper.mtn.com/collection/v1_0/requesttopay',
+            {
+                amount: amount.toString(),
+                currency: currency || 'UGX',
+                externalId: transactionId,
+                payer: {
+                    partyIdType: 'MSISDN',
+                    partyId: phoneNumber
+                },
+                payerMessage: 'Donation to Ancestral Voices Africa',
+                payeeNote: 'Thank you for supporting African heritage'
+            },
+            {
+                headers: {
+                    'X-Reference-Id': xReferenceId,
+                    'X-Target-Environment': 'sandbox', // Change to 'production' for live
+                    'Ocp-Apim-Subscription-Key': process.env.MTN_SUBSCRIPTION_KEY,
+                    'Authorization': `Bearer ${bearerToken}`,
+                    'Content-Type': 'application/json'
+                }
+            }
+        );
+        
+        res.json({ 
+            success: true, 
+            status: paymentResponse.status,
+            transactionId: xReferenceId 
+        });
+        
+    } catch (error) {
+        console.error('MTN Payment Error:', error.response?.data || error.message);
+        res.status(500).json({ 
+            success: false, 
+            message: error.response?.data?.message || error.message 
+        });
+    }
+});
+
+app.listen(3001, () => console.log('Payment server running on port 3001'));
+*/
+    </script>
+</body>
+</html>
